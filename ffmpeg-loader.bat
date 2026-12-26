@@ -4,9 +4,20 @@ chcp 65001 >nul
 title SoundCloud TS to MP3
 
 REM ============================================================
-REM   PUT YOUR FOLDER HERE
+REM   PUT THE PATH TO YOUR sc-sounds FOLDER HERE
+REM
+REM   How to find it:
+REM   1) Open your executor folder (where the executor .exe is).
+REM   2) Inside it, open the "workspace" folder.
+REM   3) Inside "workspace", find the "sc-sounds" folder.
+REM   4) Copy the full path, for example:
+REM        C:\Users\Void\Desktop\Executor\workspace\sc-sounds
+REM   5) Paste it below between the quotes.
+REM
+REM   Note: use double backslashes only if you edit this in some
+REM   editors; in a normal BAT file use single backslashes.
 REM ============================================================
-set "INPUT_DIR=C:\path\to\segments"
+set "INPUT_DIR=C:\path\to\executor\workspace\sc-sounds"
 REM ============================================================
 
 echo ============================================
@@ -17,7 +28,17 @@ echo.
 
 if not exist "%INPUT_DIR%" (
     echo [ERROR] Folder not found: %INPUT_DIR%
-    echo Please change INPUT_DIR at the top of this BAT file.
+    echo.
+    echo HOW TO FIX:
+    echo   1) Open your executor folder.
+    echo   2) Open the "workspace" folder inside it.
+    echo   3) Find the "sc-sounds" folder there.
+    echo   4) Copy its full path.
+    echo   5) Open this BAT in Notepad and paste the path into INPUT_DIR.
+    echo.
+    echo Example:
+    echo   set "INPUT_DIR=C:\Users\Void\Executor\workspace\sc-sounds"
+    echo.
     pause
     exit /b 1
 )
@@ -65,7 +86,7 @@ echo imageio-ffmpeg is installed.
 REM ---------- 3) Download the script from GitHub ----------
 echo.
 echo [3/4] Downloading ts2mp3_folder.py from GitHub...
-set "SCRIPT_URL=https://raw.githubusercontent.com/dansi31/SoundCloud/refs/heads/main/files/to-mp3.py
+set "SCRIPT_URL=https://raw.githubusercontent.com/dansi31/SoundCloud/refs/heads/main/to-mp3.py"
 set "SCRIPT_FILE=%~dp0ts2mp3_folder.py"
 
 curl -L -s -o "%SCRIPT_FILE%" "%SCRIPT_URL%"
@@ -91,5 +112,6 @@ echo.
 echo.
 echo ============================================
 echo   Done. The MP3 files are next to the .ts files.
+echo   They will be inside sc-sounds\sc_<id>_segments\.
 echo ============================================
 pause
