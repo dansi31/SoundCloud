@@ -7,12 +7,12 @@ REM ============================================================
 REM   PUT THE PATH TO YOUR sc-sounds FOLDER HERE
 REM
 REM   How to find it:
-REM   1) Open your executor folder (where the executor .exe is).
-REM   2) Inside it, open the "workspace" folder.
-REM   3) Inside "workspace", find the "sc-sounds" folder.
-REM   4) Copy the full path, for example:
+REM   1. Open your executor folder (where the executor .exe is).
+REM   2. Inside it, open the "workspace" folder.
+REM   3. Inside "workspace", find the "sc-sounds" folder.
+REM   4. Copy the full path, for example:
 REM        C:\Users\Void\Desktop\Executor\workspace\sc-sounds
-REM   5) Paste it below between the quotes.
+REM   5. Paste it below between the quotes.
 REM
 REM   Note: use double backslashes only if you edit this in some
 REM   editors; in a normal BAT file use single backslashes.
@@ -30,11 +30,11 @@ if not exist "%INPUT_DIR%" (
     echo [ERROR] Folder not found: %INPUT_DIR%
     echo.
     echo HOW TO FIX:
-    echo   1) Open your executor folder.
-    echo   2) Open the "workspace" folder inside it.
-    echo   3) Find the "sc-sounds" folder there.
-    echo   4) Copy its full path.
-    echo   5) Open this BAT in Notepad and paste the path into INPUT_DIR.
+    echo   1. Open your executor folder.
+    echo   2. Open the "workspace" folder inside it.
+    echo   3. Find the "sc-sounds" folder there.
+    echo   4. Copy its full path.
+    echo   5. Open this BAT in Notepad and paste the path into INPUT_DIR.
     echo.
     echo Example:
     echo   set "INPUT_DIR=C:\Users\Void\Executor\workspace\sc-sounds"
