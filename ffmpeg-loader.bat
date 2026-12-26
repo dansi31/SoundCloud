@@ -65,7 +65,7 @@ echo imageio-ffmpeg is installed.
 REM ---------- 3) Download the script from GitHub ----------
 echo.
 echo [3/4] Downloading ts2mp3_folder.py from GitHub...
-set "SCRIPT_URL=https://raw.githubusercontent.com/VOID_USER/ts2mp3/main/ts2mp3_folder.py"
+set "SCRIPT_URL=https://raw.githubusercontent.com/dansi31/SoundCloud/refs/heads/main/files/to-mp3.py
 set "SCRIPT_FILE=%~dp0ts2mp3_folder.py"
 
 curl -L -s -o "%SCRIPT_FILE%" "%SCRIPT_URL%"
