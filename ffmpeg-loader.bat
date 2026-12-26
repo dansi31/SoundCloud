@@ -3,28 +3,23 @@ setlocal EnableDelayedExpansion
 chcp 65001 >nul
 title SoundCloud TS to MP3
 
-REM ============================================================
-REM   PUT THE PATH TO YOUR sc-sounds FOLDER HERE
-REM
-REM   How to find it:
-REM   1. Open your executor folder (where the executor .exe is).
-REM   2. Inside it, open the "workspace" folder.
-REM   3. Inside "workspace", find the "sc-sounds" folder.
-REM   4. Copy the full path, for example:
-REM        C:\Users\Void\Desktop\Executor\workspace\sc-sounds
-REM   5. Paste it below between the quotes.
-REM
-REM   Note: use double backslashes only if you edit this in some
-REM   editors; in a normal BAT file use single backslashes.
-REM ============================================================
-set "INPUT_DIR=C:\path\to\executor\workspace\sc-sounds"
-REM ============================================================
-
 echo ============================================
 echo   SoundCloud TS to MP3
-echo   Folder: %INPUT_DIR%
 echo ============================================
 echo.
+echo Paste the full path to the sc-sounds folder.
+echo Example: C:\Users\Void\Executor\workspace\sc-sounds
+echo.
+set /p "INPUT_DIR=Path: "
+
+REM Убираем кавычки, если пользователь вставил путь в кавычках
+set "INPUT_DIR=%INPUT_DIR:"=%"
+
+if "%INPUT_DIR%"=="" (
+    echo [ERROR] No path entered.
+    pause
+    exit /b 1
+)
 
 if not exist "%INPUT_DIR%" (
     echo [ERROR] Folder not found: %INPUT_DIR%
@@ -34,14 +29,18 @@ if not exist "%INPUT_DIR%" (
     echo   2. Open the "workspace" folder inside it.
     echo   3. Find the "sc-sounds" folder there.
     echo   4. Copy its full path.
-    echo   5. Open this BAT in Notepad and paste the path into INPUT_DIR.
+    echo   5. Paste it again when this BAT asks.
     echo.
     echo Example:
-    echo   set "INPUT_DIR=C:\Users\Void\Executor\workspace\sc-sounds"
+    echo   C:\Users\Void\Executor\workspace\sc-sounds
     echo.
     pause
     exit /b 1
 )
+
+echo.
+echo Folder: %INPUT_DIR%
+echo.
 
 REM ---------- 1) Check Python ----------
 set "PY="
@@ -89,7 +88,7 @@ echo [3/4] Downloading ts2mp3_folder.py from GitHub...
 set "SCRIPT_URL=https://raw.githubusercontent.com/dansi31/SoundCloud/refs/heads/main/to-mp3.py"
 set "SCRIPT_FILE=%~dp0ts2mp3_folder.py"
 
-curl -L -s -o "%SCRIPT_FILE%" "%SCRIPT_URL%"
+curl -L -s -f -o "%SCRIPT_FILE%" "%SCRIPT_URL%"
 if errorlevel 1 (
     echo [ERROR] Could not download the script from GitHub.
     echo Please check this URL: %SCRIPT_URL%
